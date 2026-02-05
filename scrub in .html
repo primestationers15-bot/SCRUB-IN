@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SCRUB-IN</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef1f4;
+}
+
+.wrapper {
+    max-width: 650px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    background: #000;
+    color: #fff;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #333;
+}
+
+#reader {
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+<h1>SCRUB-IN</h1>
+
+<form>
+<label>1. Name</label>
+<input type="text" required>
+
+<label>2. College Name</label>
+<input type="text" required>
+
+<label>3. Studying In Year</label>
+<input type="text" required>
+
+<label>4. Email Address</label>
+<input type="email" required>
+
+<label>5. Phone No.</label>
+<input type="tel" required>
+
+<label>6. Transaction ID</label>
+<input type="text" id="transaction" required>
+
+<button type="submit">Submit</button>
+</form>
+
+<h3 style="text-align:center;margin-top:25px;">Scan Transaction QR</h3>
+<div id="reader"></div>
+
+</div>
+
+<script>
+function onScanSuccess(decodedText) {
+    document.getElementById("transaction").value = decodedText;
+}
+
+new Html5QrcodeScanner(
+    "reader",
+    { fps: 10, qrbox: 250 }
+).render(onScanSuccess);
+</script>
+
+</body>
+</html>
